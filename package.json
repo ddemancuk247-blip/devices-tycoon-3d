@@ -1,0 +1,22 @@
+{
+  "name": "devices-tycoon-3d",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.devicestycoon.game",
+    "productName": "DevicesTycoon",
+    "win": {
+      "target": "portable"
+    },
+    "portable": {
+      "artifactName": "DevicesTycoon.exe"
+    }
+  }
+}
