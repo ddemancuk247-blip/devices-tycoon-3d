@@ -1,0 +1,31 @@
+name: Build Game EXE
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install
+      - run: npm run build
+
+      - name: Pack ZIP and get SHA256
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist\DevicesTycoon.exe" -DestinationPath "dist\game.zip" -Force
+          $hash = (Get-FileHash "dist\DevicesTycoon.exe" -Algorithm SHA256).Hash.ToLower()
+          echo "=== ТВІЙ SHA-256 ХЕШ ==="
+          echo $hash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-release
+          path: dist/game.zip
